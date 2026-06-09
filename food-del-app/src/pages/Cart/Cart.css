@@ -1,0 +1,144 @@
+.cart {
+    min-height: 60vh;
+    padding: 40px 0;
+}
+
+.cart h1 {
+    margin-bottom: 30px;
+    font-size: max(2vw, 28px);
+}
+
+.cart-items-title {
+    display: grid;
+    grid-template-columns: 0.7fr 2fr 1fr 1fr 1fr 0.5fr;
+    align-items: center;
+    gap: 12px;
+    color: #808080;
+    font-size: max(1vw, 12px);
+}
+
+.cart-items-item {
+    padding: 12px 0;
+    color: black;
+}
+
+.cart-items-item > img {
+    width: 50px;
+    aspect-ratio: 1;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+.cart-items hr {
+    height: 1px;
+    border: none;
+    background-color: #e2e2e2;
+}
+
+.cart-items-item button {
+    width: fit-content;
+    padding: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.cart-items-item button img {
+    width: 12px;
+}
+
+.cart-empty {
+    padding: 50px 0;
+    color: #808080;
+    text-align: center;
+}
+
+.cart-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: max(12vw, 40px);
+    margin-top: 80px;
+}
+
+.cart-total {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-total-details {
+    display: flex;
+    justify-content: space-between;
+    color: #555;
+}
+
+.cart-total hr {
+    margin: 10px 0;
+    border: none;
+    border-top: 1px solid #e2e2e2;
+}
+
+.cart-total > button {
+    width: max(15vw, 200px);
+    padding: 12px 0;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    background-color: tomato;
+    cursor: pointer;
+}
+
+.cart-total > button:disabled {
+    background-color: #b5b5b5;
+    cursor: not-allowed;
+}
+
+.cart-promocode {
+    flex: 1;
+}
+
+.cart-promocode p {
+    color: #555;
+}
+
+.cart-promocode-input {
+    display: flex;
+    margin-top: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    background-color: #eaeaea;
+}
+
+.cart-promocode-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.cart-promocode-input button {
+    width: max(10vw, 100px);
+    border: none;
+    color: white;
+    background-color: black;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .cart-items-title {
+        grid-template-columns: 50px 1.5fr 0.7fr 0.7fr;
+    }
+
+    .cart-items-title > :nth-child(3),
+    .cart-items-title > :nth-child(5) {
+        display: none;
+    }
+
+    .cart-bottom {
+        flex-direction: column-reverse;
+        margin-top: 50px;
+    }
+}

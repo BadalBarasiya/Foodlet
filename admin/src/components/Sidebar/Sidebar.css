@@ -1,0 +1,37 @@
+.sidebar {
+  width: 18%;
+  min-height: calc(100vh - 70px);
+  border-right: 1.5px solid #a9a9a9;
+  padding-top: 50px;
+}
+
+.sidebar-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 20%;
+  padding: 8px 10px;
+  border: 1px solid #a9a9a9;
+  border-right: 0;
+  border-radius: 3px 0 0 3px;
+  cursor: pointer;
+}
+
+.sidebar-option + .sidebar-option {
+  margin-top: 20px;
+}
+
+.sidebar-option img {
+  width: 24px;
+}
+
+.sidebar-option.active {
+  border-color: tomato;
+  background-color: #fff0ed;
+}
+
+@media (max-width: 900px) {
+  .sidebar-option p {
+    display: none;
+  }
+}

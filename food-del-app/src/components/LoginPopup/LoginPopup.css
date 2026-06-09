@@ -1,0 +1,84 @@
+.login-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background-color: #00000090;
+}
+
+.login-popup-container {
+    width: min(330px, 100%);
+    color: #808080;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 25px 30px;
+    border-radius: 8px;
+    font-size: 14px;
+    animation: fadeIn 0.5s;
+}
+
+.login-popup-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: black;
+}
+
+.login-popup-close {
+    display: flex;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.login-popup-close img {
+    width: 16px;
+}
+
+.login-popup-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-popup-inputs input {
+    padding: 10px;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    outline-color: tomato;
+}
+
+.login-popup-container > button {
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    background: tomato;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-popup-condition {
+    display: flex;
+    align-items: start;
+    gap: 8px;
+    margin-top: -15px;
+}
+
+.login-popup-condition input {
+    margin-top: 3px;
+}
+
+.login-popup-container p button {
+    padding: 0;
+    border: none;
+    color: tomato;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
