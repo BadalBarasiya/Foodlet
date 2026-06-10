@@ -8,10 +8,9 @@ import axios from "axios";
 const LoginPopup = ({ setShowLogin }) => {
   const { url, setToken } = useContext(StoreContext);
   const [currState, setCurrState] = useState("Login");
-
-  // const handleSubmit = (event) => {
-  //   event.preventDefault();
-  // };
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [data, setData] = useState({
     name: "",
@@ -28,29 +27,46 @@ const LoginPopup = ({ setShowLogin }) => {
       [name]: value,
     }));
   };
-  // useEffect(()=>{
-  //   console.log(data);
-
-  // },[data])
+  const switchState = (state) => {
+    setCurrState(state);
+    setSuccessMessage("");
+    setErrorMessage("");
+  };
 
   const onLogin = async (event) => {
     event.preventDefault();
-    let newUrl = url;
-    if (currState === "Login") {
-      newUrl += "/api/user/login";
-    } else {
-      newUrl += "/api/user/register";
-    }
-    console.log("url",url);
-    console.log("new",newUrl);
-    
-    const response = await axios.post(newUrl, data);
-    if (response.data.success) {
-      setToken(response.data.token);
-      localStorage.setItem("token", response.data.token);
-      setShowLogin(false);
-    } else {
-      alert(response.data.message);
+    setErrorMessage("");
+    setSuccessMessage("");
+    setIsSubmitting(true);
+
+    const endpoint =
+      currState === "Login" ? "/api/user/login" : "/api/user/register";
+
+    try {
+      const response = await axios.post(url + endpoint, data);
+
+      if (response.data.success) {
+        setToken(response.data.token);
+        localStorage.setItem("token", response.data.token);
+
+        const message =
+          currState === "Login"
+            ? "Logged in successfully!"
+            : "Registered successfully!";
+
+        setSuccessMessage(message);
+
+        setTimeout(() => {
+          setShowLogin(false);
+        }, 1500);
+      } else {
+        setErrorMessage(response.data.message || "Something went wrong");
+      }
+    } catch (error) {
+      console.log(error);
+      setErrorMessage("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -73,6 +89,14 @@ const LoginPopup = ({ setShowLogin }) => {
             <img src={assets.cross_icon} alt="" />
           </button>
         </div>
+
+        {successMessage && (
+          <p className="login-popup-success">{successMessage}</p>
+        )}
+
+        {errorMessage && (
+          <p className="login-popup-error">{errorMessage}</p>
+        )}
 
         <div className="login-popup-inputs">
           {currState === "Sign Up" && (
@@ -104,8 +128,12 @@ const LoginPopup = ({ setShowLogin }) => {
           />
         </div>
 
-        <button type="submit">
-          {currState === "Sign Up" ? "Create account" : "Login"}
+        <button type="submit" disabled={isSubmitting || successMessage}>
+          {isSubmitting
+            ? "Please wait..."
+            : currState === "Sign Up"
+              ? "Create account"
+              : "Login"}
         </button>
 
         <div className="login-popup-condition">
@@ -116,14 +144,14 @@ const LoginPopup = ({ setShowLogin }) => {
         {currState === "Login" ? (
           <p>
             Create a new account?{" "}
-            <button type="button" onClick={() => setCurrState("Sign Up")}>
+            <button type="button" onClick={() => switchState("Sign Up")}>
               Click here
             </button>
           </p>
         ) : (
           <p>
             Already have an account?{" "}
-            <button type="button" onClick={() => setCurrState("Login")}>
+            <button type="button" onClick={() => switchState("Login")}>
               Login here
             </button>
           </p>

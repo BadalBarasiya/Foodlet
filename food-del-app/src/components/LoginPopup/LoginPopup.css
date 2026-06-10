@@ -82,3 +82,27 @@
     font: inherit;
     cursor: pointer;
 }
+
+.login-popup-success {
+    padding: 10px 12px;
+    border-radius: 4px;
+    color: #1b5e20;
+    background-color: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    text-align: center;
+    font-weight: 500;
+}
+
+.login-popup-error {
+    padding: 10px 12px;
+    border-radius: 4px;
+    color: #b71c1c;
+    background-color: #ffebee;
+    border: 1px solid #ef9a9a;
+    text-align: center;
+}
+
+.login-popup-container > button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
