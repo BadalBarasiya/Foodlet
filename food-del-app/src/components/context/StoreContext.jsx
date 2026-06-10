@@ -61,17 +61,22 @@ setCartItems(response.data.cartData)
   // }, [cartItems]);
 
   useEffect(() => {
-    async function loadData() {
-    await fetchFoodList();
+    fetchFoodList();
 
-    if (localStorage.getItem("token")) {
-      setToken(localStorage.getItem("token"));
-      await loadCartData(localStorage.getItem("token"))
+    const savedToken = localStorage.getItem("token");
+    if (savedToken) {
+      setToken(savedToken);
     }
-  }
-
-  loadData();
   }, []);
+
+  useEffect(() => {
+    if (!token) {
+      setCartItems({});
+      return;
+    }
+
+    loadCartData(token);
+  }, [token]);
 
   const contextValue = {
     food_list,

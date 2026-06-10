@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import { assets } from "../../assets/assets";
 import "./LoginPopup.css";
-import { useContext } from "react";
 import { StoreContext } from "../context/store-context";
 import axios from "axios";
 
 const LoginPopup = ({ setShowLogin }) => {
+  const navigate = useNavigate();
   const { url, setToken } = useContext(StoreContext);
   const [currState, setCurrState] = useState("Login");
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [pendingClose, setPendingClose] = useState(false);
 
   const [data, setData] = useState({
     name: "",
@@ -46,19 +48,26 @@ const LoginPopup = ({ setShowLogin }) => {
       const response = await axios.post(url + endpoint, data);
 
       if (response.data.success) {
-        setToken(response.data.token);
-        localStorage.setItem("token", response.data.token);
+        if (currState === "Sign Up") {
+          setSuccessMessage("Registered successfully!");
+          setData((prev) => ({ ...prev, name: "", password: "" }));
 
-        const message =
-          currState === "Login"
-            ? "Logged in successfully!"
-            : "Registered successfully!";
+          setTimeout(() => {
+            setCurrState("Login");
+            setSuccessMessage("Registered successfully! Please log in.");
+          }, 1500);
+        } else {
+          setToken(response.data.token);
+          localStorage.setItem("token", response.data.token);
+          setSuccessMessage("Logged in successfully!");
+          setPendingClose(true);
 
-        setSuccessMessage(message);
-
-        setTimeout(() => {
-          setShowLogin(false);
-        }, 1500);
+          setTimeout(() => {
+            setShowLogin(false);
+            setPendingClose(false);
+            navigate("/");
+          }, 1500);
+        }
       } else {
         setErrorMessage(response.data.message || "Something went wrong");
       }
@@ -128,7 +137,7 @@ const LoginPopup = ({ setShowLogin }) => {
           />
         </div>
 
-        <button type="submit" disabled={isSubmitting || successMessage}>
+        <button type="submit" disabled={isSubmitting || pendingClose}>
           {isSubmitting
             ? "Please wait..."
             : currState === "Sign Up"

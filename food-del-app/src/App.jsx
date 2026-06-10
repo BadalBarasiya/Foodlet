@@ -18,21 +18,24 @@ import MyOrders from "./pages/MyOrders/MyOrders";
 // import Header from './components/Header/Header'
 // import ExploreMenu from './components/ExploreMenu/ExploreMenu'
 
-const AppLayout = ({ setShowLogin }) => (
-  <>
-    <div className="app">
-      <Navbar setShowLogin={setShowLogin} />
-    </div>
-    <Outlet />
-  </>
-);
-
-function App() {
+function AppLayout() {
   const [showLogin, setShowLogin] = useState(false);
 
+  return (
+    <>
+      <div className="app">
+        <Navbar setShowLogin={setShowLogin} />
+      </div>
+      {showLogin && <LoginPopup setShowLogin={setShowLogin} />}
+      <Outlet />
+    </>
+  );
+}
+
+function App() {
   const router = createBrowserRouter([
     {
-      element: <AppLayout setShowLogin={setShowLogin} />,
+      element: <AppLayout />,
       children: [
         {
           path: "/",
@@ -58,12 +61,7 @@ function App() {
     },
   ]);
 
-  return (
-    <>
-      {showLogin && <LoginPopup setShowLogin={setShowLogin} />}
-      <RouterProvider router={router} />
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
