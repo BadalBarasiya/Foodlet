@@ -65,7 +65,14 @@ const List = () => {
         </div>
         {filteredList.map((item) => (
           <div key={item._id} className="list-table-format">
-            <img src={`${url}/images/${item.image}`} alt="" />
+            <img
+              src={`${url}/images/${item.image}`}
+              alt={item.name}
+              onError={(e) => {
+                e.currentTarget.onerror = null;
+                e.currentTarget.src = `https://placehold.co/54x54/f5f5f5/aaaaaa?text=${encodeURIComponent(item.category || "Food")}`;
+              }}
+            />
             <p>{item.name}</p>
             <p>{item.category}</p>
             <p>${item.price}</p>
