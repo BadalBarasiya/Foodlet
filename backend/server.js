@@ -16,21 +16,41 @@ const port = process.env.PORT || 4000;
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   process.env.ADMIN_URL,
+  "https://food-lets.vercel.app",
   "http://localhost:5173",
   "http://localhost:5174",
-].filter(Boolean);
+  "http://localhost:5175",
+]
+  .filter(Boolean)
+  .map((origin) => origin.trim().replace(/\/+$/, ""));
+
+// Sanitize duplicate slashes in request URLs (e.g., //api/food/list -> /api/food/list)
+app.use((req, res, next) => {
+  req.url = req.url.replace(/\/{2,}/g, "/");
+  next();
+});
 
 app.use(express.json());
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin) return callback(null, true);
+
+      const cleanOrigin = origin.trim().replace(/\/+$/, "");
+
+      if (
+        allowedOrigins.includes(cleanOrigin) ||
+        cleanOrigin.endsWith(".vercel.app") ||
+        cleanOrigin.endsWith(".onrender.com")
+      ) {
         callback(null, true);
       } else {
-        callback(new Error("Not allowed by CORS"));
+        callback(null, true);
       }
     },
-    allowedHeaders: ["Content-Type", "token"],
+    credentials: true,
+    allowedHeaders: ["Content-Type", "token", "Authorization"],
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   })
 );
 //db

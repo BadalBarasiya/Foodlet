@@ -4,8 +4,8 @@ import { StoreContext } from "./store-context";
 import axios from "axios";
 
 const StoreContextProvider = (props) => {
-  const [cartItems, setCartItems] = useState({});
-  const url = import.meta.env.VITE_API_URL || "http://localhost:4000";
+  const rawUrl = import.meta.env.VITE_API_URL || "http://localhost:4000";
+  const url = rawUrl.trim().replace(/\/+$/, "");
 
   const [token, setToken] = useState("");
   const [food_list, setFood_List] = useState([]);
