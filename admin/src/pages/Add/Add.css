@@ -7,34 +7,66 @@
 .add {
   width: 82%;
   margin-left: max(5vw, 25px);
-  margin-top: 50px;
-  color: #6d6d6d;
-  font-size: 16px;
+  margin-top: 40px;
+  color: #4a4a5a;
+  font-size: 15px;
 }
 
 .add form {
   width: 100%;
   max-width: 700px;
-  gap: 20px;
+  gap: 24px;
+}
+
+.add p {
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 4px 0;
 }
 
 .add-img-upload img {
   width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px dashed #d1d1d6;
+  padding: 4px;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-img-upload img:hover {
+  border-color: tomato;
+  transform: scale(1.02);
 }
 
 .add-product-name,
 .add-product-description {
-  width: max(40%, 280px);
+  width: max(50%, 280px);
 }
 
 .add-product-name input,
-.add-product-description textarea {
+.add-product-description textarea,
+.add-category select,
+.add-price input {
   width: 100%;
-  padding: 10px;
-  border: 1px solid #a9a9a9;
-  border-radius: 4px;
-  outline-color: tomato;
+  padding: 12px;
+  border: 1px solid #e8e8e9;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  color: #1a1a2e;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.add-product-name input:focus,
+.add-product-description textarea:focus,
+.add-category select:focus,
+.add-price input:focus {
+  border-color: tomato;
+  box-shadow: 0 0 0 3px rgba(255, 99, 71, 0.15);
 }
 
 .add-product-description textarea {
@@ -48,25 +80,26 @@
 
 .add-category select,
 .add-price input {
-  width: 120px;
-  padding: 10px;
-  border: 1px solid #a9a9a9;
-  border-radius: 4px;
-  outline-color: tomato;
+  width: 140px;
 }
 
 .add-btn {
-  width: 120px;
-  padding: 10px;
+  width: 140px;
+  padding: 12px;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   color: white;
-  background-color: black;
+  background-color: #17182d;
+  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(23, 24, 45, 0.15);
 }
 
 .add-btn:hover {
   background-color: tomato;
+  transform: translateY(-1px);
 }
 
 @media (max-width: 600px) {
@@ -84,3 +117,4 @@
     flex-direction: column;
   }
 }
+

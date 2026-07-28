@@ -9,9 +9,21 @@ const StoreContextProvider = (props) => {
 
   const [token, setToken] = useState("");
   const [food_list, setFood_List] = useState([]);
+  const [loadingFoodList, setLoadingFoodList] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+
   const fetchFoodList = async () => {
-    const response = await axios.get(url + "/api/food/list");
-    setFood_List(response.data.data);
+    try {
+      setLoadingFoodList(true);
+      const response = await axios.get(url + "/api/food/list");
+      if (response.data.success) {
+        setFood_List(response.data.data);
+      }
+    } catch (error) {
+      console.error("Error fetching food list:", error);
+    } finally {
+      setLoadingFoodList(false);
+    }
   };
 const loadCartData =async(token)=>{
    const response=   await axios.post(url+"/api/cart/get",{},{headers:{token}})
@@ -80,6 +92,9 @@ setCartItems(response.data.cartData)
 
   const contextValue = {
     food_list,
+    loadingFoodList,
+    searchQuery,
+    setSearchQuery,
     cartItems,
     setCartItems,
     addToCart,

@@ -1,31 +1,105 @@
+.list-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-search-box input {
+  padding: 8px 14px;
+  border: 1px solid #e8e8e9;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13.5px;
+  width: 250px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.admin-search-box input:focus {
+  border-color: tomato;
+  box-shadow: 0 0 0 3px rgba(255, 99, 71, 0.15);
+}
+
+.no-admin-data {
+  padding: 30px;
+  text-align: center;
+  color: #8c8c9a;
+  font-size: 14px;
+}
+
+.list p {
+  margin-bottom: 0;
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 18px;
+}
+
 .list-table {
   width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e8e8e9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  background-color: #ffffff;
 }
 
 .list-table-format {
   display: grid;
-  grid-template-columns: 0.5fr 2fr 1fr 1fr 0.5fr;
+  grid-template-columns: 0.8fr 2fr 1fr 1fr 0.5fr;
   align-items: center;
-  gap: 10px;
-  padding: 12px 15px;
-  border: 1px solid #cacaca;
-  font-size: 13px;
+  gap: 15px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f0f1fa;
+  font-size: 14px;
+  color: #4a4a5a;
+  transition: background-color 0.2s ease;
+}
+
+.list-table-format:last-child {
+  border-bottom: none;
+}
+
+.list-table-format:not(.title):hover {
+  background-color: #f9fafb;
 }
 
 .list-table-format.title {
-  background-color: #f9f9f9;
+  background-color: #fcfcfd;
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 13px;
+  border-bottom: 1px solid #e8e8e9;
 }
 
 .list-table-format img {
-  width: 50px;
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .list-table-format button {
-  width: fit-content;
-  border: 0;
-  background: transparent;
-  color: tomato;
-  font-size: 16px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background-color: #fff1f0;
+  color: #ff4d4f;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.list-table-format button:hover {
+  background-color: #ff4d4f;
+  color: #ffffff;
 }
 
 .cursor {
@@ -47,3 +121,4 @@
     display: none;
   }
 }
+

@@ -7,12 +7,12 @@ import { StoreContext } from "./context/store-context";
 
 const Navbar = ({ setShowLogin }) => {
   const [menu, setMenu] = useState("home");
-  const navigate=useNavigate()
-  const { getTotalCartAmount, token, setToken } = useContext(StoreContext);
+  const [showSearch, setShowSearch] = useState(false);
+  const navigate = useNavigate();
+  const { getTotalCartAmount, token, setToken, searchQuery, setSearchQuery } = useContext(StoreContext);
 
   const logout = () => {
-        localStorage.removeItem("token");
-
+    localStorage.removeItem("token");
     setToken("");
     navigate("/");
   };
@@ -61,7 +61,35 @@ const Navbar = ({ setShowLogin }) => {
         </li>
       </ul>
       <div className="navbar-right">
-        <img src={assets.search_icon} alt="" />
+        <div className="navbar-search-wrapper">
+          <img
+            src={assets.search_icon}
+            alt="Search"
+            className="search-icon-btn cursor"
+            onClick={() => setShowSearch((prev) => !prev)}
+            title="Search dishes"
+          />
+          {showSearch && (
+            <div className="navbar-search-box">
+              <input
+                type="text"
+                placeholder="Search food, categories..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                autoFocus
+              />
+              {searchQuery && (
+                <button
+                  className="clear-search-btn"
+                  onClick={() => setSearchQuery("")}
+                  title="Clear"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          )}
+        </div>
         <div className="navbar-search-icon">
           <Link to="/cart" aria-label="Open cart">
             <img src={assets.basket_icon} alt="" />

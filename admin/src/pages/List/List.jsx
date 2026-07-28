@@ -6,6 +6,7 @@ import "./List.css";
 
 const List = () => {
   const [list, setList] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
 
   const fetchList = async () => {
     const response = await axios.get(`${url}/api/food/list`);
@@ -29,18 +30,31 @@ const List = () => {
   };
 
   useEffect(() => {
-    axios.get(`${url}/api/food/list`).then((response) => {
-      if (response.data.success) {
-        setList(response.data.data);
-      } else {
-        toast.error("Error fetching food list");
-      }
-    });
+    fetchList();
   }, []);
+
+  const filteredList = list.filter((item) => {
+    const query = searchTerm.trim().toLowerCase();
+    return (
+      !query ||
+      item.name.toLowerCase().includes(query) ||
+      item.category.toLowerCase().includes(query)
+    );
+  });
 
   return (
     <div className="list add flex-col">
-      <p>All Foods List</p>
+      <div className="list-header-row">
+        <p>All Foods List</p>
+        <div className="admin-search-box">
+          <input
+            type="text"
+            placeholder="Search by name or category..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+      </div>
       <div className="list-table">
         <div className="list-table-format title">
           <b>Image</b>
@@ -49,7 +63,7 @@ const List = () => {
           <b>Price</b>
           <b>Action</b>
         </div>
-        {list.map((item) => (
+        {filteredList.map((item) => (
           <div key={item._id} className="list-table-format">
             <img src={`${url}/images/${item.image}`} alt="" />
             <p>{item.name}</p>
@@ -60,6 +74,9 @@ const List = () => {
             </button>
           </div>
         ))}
+        {filteredList.length === 0 && (
+          <div className="no-admin-data">No food items found matching "{searchTerm}"</div>
+        )}
       </div>
     </div>
   );

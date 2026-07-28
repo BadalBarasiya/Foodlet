@@ -6,6 +6,7 @@ import "./Orders.css";
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
+  const [searchOrderTerm, setSearchOrderTerm] = useState("");
 
   const fetchAllOrders = async () => {
     try {
@@ -42,13 +43,42 @@ const Orders = () => {
     fetchAllOrders();
   }, []);
 
+  const filteredOrders = orders.filter((order) => {
+    const query = searchOrderTerm.trim().toLowerCase();
+    if (!query) return true;
+
+    const fullName = `${order.address?.firstName || ""} ${order.address?.lastName || ""}`.toLowerCase();
+    const city = (order.address?.city || "").toLowerCase();
+    const phone = (order.address?.phone || "").toLowerCase();
+    const status = (order.status || "").toLowerCase();
+    const itemNames = (order.items || []).map((i) => i.name.toLowerCase()).join(" ");
+
+    return (
+      fullName.includes(query) ||
+      city.includes(query) ||
+      phone.includes(query) ||
+      status.includes(query) ||
+      itemNames.includes(query)
+    );
+  });
+
   return (
     <div className="order add">
-      <h3>Order Page</h3>
+      <div className="orders-header-row">
+        <h3>Order Page</h3>
+        <div className="admin-search-box">
+          <input
+            type="text"
+            placeholder="Search by customer, item, status..."
+            value={searchOrderTerm}
+            onChange={(e) => setSearchOrderTerm(e.target.value)}
+          />
+        </div>
+      </div>
 
       <div className="order-list">
-        {orders.length === 0 && <p>No orders found.</p>}
-        {orders.map((order, index) => (
+        {filteredOrders.length === 0 && <p className="no-admin-data">No orders found matching "{searchOrderTerm}".</p>}
+        {filteredOrders.map((order, index) => (
           <div key={order._id || index} className="order-item">
             <img src={assets.parcel_icon} alt="" />
 
@@ -90,6 +120,13 @@ const Orders = () => {
             <p>${order.amount}</p>
 
             <select
+              className={
+                order.status === "Delivered"
+                  ? "status-delivered"
+                  : order.status === "Out for delivery"
+                  ? "status-out-for-delivery"
+                  : "status-processing"
+              }
               onChange={(event) =>
                 statusHandler(event, order._id)
               }
